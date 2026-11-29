@@ -57,3 +57,81 @@ if (window.location.pathname.endsWith('products.html')) {
     }
 
 }
+
+const loginForm = document.getElementById('loginForm');
+
+if (loginForm) {
+
+    loginForm.addEventListener('submit', function(event) {
+
+        event.preventDefault();
+
+        const email = document.getElementById('loginEmail');
+        const password = document.getElementById('loginPassword').value;
+        const message = document.getElementById('loginMessage');
+
+        if (email.value.trim() === '' || password.trim() === '') {
+            message.textContent = 'Please fill in all fields.';
+            message.style.color = 'red';
+        }
+
+        else if (email.validity.typeMismatch) {
+            message.textContent = 'Please enter a valid email address.';
+            message.style.color = 'red';
+        }
+
+        else if (password.length < 8) {
+            message.textContent = 'Password must be at least 8 characters.';
+            message.style.color = 'red';
+        }
+
+        else {
+    window.location.href = 'profile.html';
+}
+    });
+}
+
+
+const signupForm = document.getElementById('signupForm');
+
+if (signupForm) {
+
+    signupForm.addEventListener('submit', function(event) {
+
+        event.preventDefault();
+
+        const fullName = document.getElementById('signupName').value.trim();
+        const email = document.getElementById('signupEmail');
+        const password = document.getElementById('signupPassword').value;
+        const confirmPassword = document.getElementById('confirmPassword').value;
+        const message = document.getElementById('signupMessage');
+
+        if (fullName === '' || email.value.trim() === '' ||
+            password.trim() === '' || confirmPassword.trim() === '') {
+
+            message.textContent = 'Please fill in all fields.';
+            message.style.color = 'red';
+        }
+
+        else if (email.validity.typeMismatch) {
+            message.textContent = 'Please enter a valid email address.';
+            message.style.color = 'red';
+        }
+
+        else if (password.length < 8) {
+            message.textContent = 'Password must be at least 8 characters.';
+            message.style.color = 'red';
+        }
+
+        else if (password !== confirmPassword) {
+            message.textContent = 'Passwords do not match.';
+            message.style.color = 'red';
+        }
+
+        else {
+            
+                window.location.href = 'login.html';
+
+        }
+    });
+}

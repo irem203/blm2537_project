@@ -47,10 +47,12 @@
     <section class="login-section">
 
         <h2>Sign Up</h2>
-        <form action="profile.html">
-            <input type="text" placeholder="Full Name">
-            <input type="email" placeholder="Email Address">
-            <input type="password" placeholder="Password">
+        <form action="profile.html" id="signupForm" novalidate>
+            <input type="text" id="signupName" placeholder="Full Name">
+            <input type="email" id="signupEmail" placeholder="Email Address">
+            <input type="password" id="signupPassword" placeholder="Password">
+            <input type="password" id="confirmPassword" placeholder="Confirm Password">
+            <p id="signupMessage"></p>
             <button type="submit">Sign Up</button>
         </form>
         <p>Already have an account? <a href="login.html">Log in</a></p>

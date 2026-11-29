@@ -299,3 +299,10 @@ th{
     margin: 0 auto;   
     padding: 20px;    
 }
+
+#loginMessage,
+#signupMessage {
+    font-size: 13px;
+    text-align: center;
+    margin: 10px 0;
+}

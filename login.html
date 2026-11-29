@@ -49,9 +49,10 @@
     <main class="auth-page">
         <section class="login-section">
             <h2>Log In</h2>
-            <form action="profile.html">
-                <input type="email" placeholder="Email Address">
-                <input type="password" placeholder="Password">
+            <form action="profile.html" id="loginForm" novalidate>
+                <input type="email" id="loginEmail" placeholder="Email Address">
+                <input type="password" id="loginPassword" placeholder="Password">
+                <p id="loginMessage"></p>
                 <button type="submit">Log In</button>
             </form>
             <p>Don't have an account? <a href="signup.html">Sign up</a></p>
