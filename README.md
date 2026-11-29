@@ -20,3 +20,11 @@ haftalık video kayıtları -> https://drive.google.com/drive/folders/1Cd9GPpgLD
 - Arama kutusunun diğer sayfalardan ürünler sayfasına yönlendirmesi yapıldı.
 - Ürün isimlerine göre arama ve filtreleme özelliği eklendi.
 - Aranan ürün bulunamadığında bilgilendirme mesajı gösterildi.
+
+# 5. Hafta - JavaScript ile Form Doğrulama
+
+- Login ve Signup formlarına JavaScript ile doğrulama işlemleri eklendi.
+- Boş alan ve e-posta formatı kontrolleri yapıldı ve şifrenin en az 8 karakter olması sağlandı.
+- Kayıt formuna şifre tekrar alanı ve şifre eşleşme kontrolü eklendi.
+- Hatalı girişlerde kullanıcıya hata mesajları gösterildi.
+- CSS ile hata mesajlarının görünümü düzenlendi.
