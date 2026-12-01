@@ -1,4 +1,4 @@
-## BLM2537 - Web Projesi 
+## BLM2537 - Alışveriş Sitesi Tasarımı
 
 ## Proje Dosyaları
 
@@ -19,6 +19,7 @@
 3. index.html dosyasını tarayıcıda veya Live Server ile çalıştırın.
 
 >**not** Projenin ilk iki haftasına ait commit kayıtları silindiği için GitHub geçmişinde gözükmemektedir.
+- Drive linki - https://drive.google.com/drive/folders/1Cd9GPpgLDbXk8L_oQO8kkw0a-Yy2APlG?usp=drive_link
 
 # 1. Hafta
 - Proje klasörleri oluşturuldu. Html iskeletleri oluşturuldu.
