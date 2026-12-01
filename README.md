@@ -1,5 +1,24 @@
-# BLM2537 - Web Projesi 
-haftalık video kayıtları -> https://drive.google.com/drive/folders/1Cd9GPpgLDbXk8L_oQO8kkw0a-Yy2APlG?usp=drive_link
+## BLM2537 - Web Projesi 
+
+## Proje Dosyaları
+
+- index.html - Ana sayfa 
+- products.html - Ürün listeleme sayfası 
+- cart.html - Alışveriş sepeti 
+- login.html - Kullanıcı giriş sayfası 
+- signup.html - Kullanıcı kayıt sayfası 
+- profile.html - Kullanıcı profil sayfası 
+- style.css - Tasarım ve stil kodları 
+- script.js - JavaScript işlemleri 
+- README.md - Proje dokümantasyonu 
+
+## Projenin Çalıştırılması
+
+1. Proje dosyalarını GitHub üzerinden indirin.
+2. Proje klasörünü Visual Studio Code ile açın.
+3. index.html dosyasını tarayıcıda veya Live Server ile çalıştırın.
+
+>**not** Projenin ilk iki haftasına ait commit kayıtları silindiği için GitHub geçmişinde gözükmemektedir.
 
 # 1. Hafta
 - Proje klasörleri oluşturuldu. Html iskeletleri oluşturuldu.
@@ -21,7 +40,7 @@ haftalık video kayıtları -> https://drive.google.com/drive/folders/1Cd9GPpgLD
 - Ürün isimlerine göre arama ve filtreleme özelliği eklendi.
 - Aranan ürün bulunamadığında bilgilendirme mesajı gösterildi.
 
-# 5. Hafta - JavaScript ile Form Doğrulama
+# 5. Hafta 
 
 - Login ve Signup formlarına JavaScript ile doğrulama işlemleri eklendi.
 - Boş alan ve e-posta formatı kontrolleri yapıldı ve şifrenin en az 8 karakter olması sağlandı.
