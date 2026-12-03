@@ -76,12 +76,12 @@ if (loginForm) {
         }
 
         else if (email.validity.typeMismatch) {
-            message.textContent = 'Please enter a valid email address.';
+            message.textContent = 'Please enter a valid E-posta Adresi.';
             message.style.color = 'red';
         }
 
         else if (password.length < 8) {
-            message.textContent = 'Password must be at least 8 characters.';
+            message.textContent = 'Şifre en az 8 karakter olmalıdır.';
             message.style.color = 'red';
         }
 
@@ -114,17 +114,17 @@ if (signupForm) {
         }
 
         else if (email.validity.typeMismatch) {
-            message.textContent = 'Please enter a valid email address.';
+            message.textContent = 'Please enter a valid E-posta Adresi.';
             message.style.color = 'red';
         }
 
         else if (password.length < 8) {
-            message.textContent = 'Password must be at least 8 characters.';
+            message.textContent = 'Şifre en az 8 karakter olmalıdır.';
             message.style.color = 'red';
         }
 
         else if (password !== confirmPassword) {
-            message.textContent = 'Passwords do not match.';
+            message.textContent = 'Şifreler eşleşmiyor.';
             message.style.color = 'red';
         }
 
