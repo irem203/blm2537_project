@@ -48,3 +48,15 @@
 - Kayıt formuna şifre tekrar alanı ve şifre eşleşme kontrolü eklendi.
 - Hatalı girişlerde kullanıcıya hata mesajları gösterildi.
 - CSS ile hata mesajlarının görünümü düzenlendi.
+
+# 6. Hafta
+
+- Ürün bilgileri JavaScript dizileri ve nesneleri kullanılarak tanımlandı.
+- HTML içerisinde statik olarak bulunan ürün kartları kaldırıldı ve ürün kartlarının JavaScript ile dinamik olarak oluşturulması sağlandı
+- Mevcut ürün arama sistemi dinamik ürün listeleme yapısına uygun hale getirildi.
+- Kategoriye göre ürün filtreleme özelliği eklendi.
+- Artan ve azalan fiyata göre ürün sıralama işlemleri eklendi.
+- Listelenen ürün sayısının dinamik olarak gösterilmesi sağlandı.
+- Ana sayfadaki kategori bağlantıları aktif hale getirildi.
+- CSS Grid kullanılarak ürün sayfasının görsel tasarımı güncellendi.
+- Ürün sayfası için mobil ekran düzeni oluşturuldu.
