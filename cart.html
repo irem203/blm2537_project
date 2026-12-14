@@ -44,27 +44,43 @@
     </ul>
 </nav>
 
-    <main>
-<section class="cart-items">
-        <article class="cart-item">
-            <img src="product1.jpg" alt="Basic Tişört" width="100">
-            <div class="item-info">
-                <h3>Basic Tişört</h3>
-                <p>Beden:: M</p>
-                <p>$25.00</p>
-            </div>
-            <button type="button" class="remove-btn">Remove</button>
-        </article>
+
+<main class="cart-page">
+
+    <h1>Alışveriş Sepetim</h1>
+
+    <!-- Sepetteki ürünler JavaScriptle olusturulacak -->
+    <section class="cart-items" id="cartItems">
     </section>
 
-    <section class="cart-summary">
+    <!-- Sepet boş olduğunda gösterilecek mesaj -->
+    <div id="emptyCart">
+        <p>Sepetiniz şu anda boş.</p>
+        <a href="products.html">Alışverişe Devam Et</a>
+    </div>
+
+    <!-- Sipariş özeti -->
+    <section class="cart-summary" id="cartSummary">
+
         <h2>Sipariş Özeti</h2>
-        <p>Ara Toplam: $25.00</p>
-        <p>Kargo: Ödeme sırasında hesaplanır</p>
-        <h3>Total: $25.00</h3>
-        <button type="button" class="checkout-btn">Alışverişi Tamamla</button>
+
+        <p>Ürün Sayısı: <span id="totalQuantity">0</span></p>
+
+        <p>Ara Toplam: <span id="subtotal">0 TL</span></p>
+
+        <p>Kargo: Ücretsiz</p>
+
+        <h3>Toplam: <span id="cartTotal">0 TL</span></h3>
+
+        <button type="button" class="checkout-btn" disabled>
+            Siparişi Tamamla
+        </button>
+
     </section>
-    </main>
+
+</main>
+   
+
   <script src="script.js"></script>
 
 </body>

@@ -177,9 +177,9 @@ if (window.location.pathname.endsWith('products.html')) {
                 <h3>${product.name}</h3>
                 <p>${product.price.toLocaleString('tr-TR')} TL</p>
                 <button type="button" class="add-to-cart"
-                    data-id="${product.id}" disabled>
+                    data-id="${product.id}">
                     Sepete Ekle
-                </button>
+    </button>
             `;
 
             productGrid.appendChild(article);
@@ -318,3 +318,229 @@ if (signupForm) {
         }
     });
 }
+
+
+//  Sepet yönetimi
+
+// Sepet verilerini alma
+let cart = JSON.parse(sessionStorage.getItem('cart')) || [];
+
+// Sepet verilerini geçici olarak saklama
+function saveCart() {
+    sessionStorage.setItem('cart', JSON.stringify(cart));
+}
+
+// Sepete ürün ekleme
+function addToCart(productId) {
+
+    const product = productList.find(function(product) {
+        return product.id === productId;
+    });
+
+    if (!product) {
+        return;
+    }
+
+    // Ürün daha önce sepete eklenmiş mi kontrolu
+    const existingProduct = cart.find(function(item) {
+        return item.id === productId;
+    });
+
+    if (existingProduct) {
+
+        existingProduct.quantity++;
+
+    } else {
+
+        cart.push({
+            id: product.id,
+            name: product.name,
+            price: product.price,
+            image: product.image,
+            quantity: 1
+        });
+
+    }
+
+    saveCart();
+}
+
+// Ürün adedini değiştirme
+function changeQuantity(productId, amount) {
+
+    const item = cart.find(function(item) {
+        return item.id === productId;
+    });
+
+    if (item) {
+
+        item.quantity += amount;
+
+        if (item.quantity < 1) {
+            item.quantity = 1;
+        }
+
+        saveCart();
+        displayCart();
+    }
+}
+
+// Sepetten ürün silme
+function removeFromCart(productId) {
+
+    cart = cart.filter(function(item) {
+        return item.id !== productId;
+    });
+
+    saveCart();
+    displayCart();
+}
+
+// Sepet toplamını hesaplama
+function calculateTotal() {
+
+    let total = 0;
+
+    cart.forEach(function(item) {
+        total += item.price * item.quantity;
+    });
+
+    return total;
+}
+
+// Toplam ürün adedini hesaplama
+function calculateQuantity() {
+
+    let quantity = 0;
+
+    cart.forEach(function(item) {
+        quantity += item.quantity;
+    });
+
+    return quantity;
+}
+
+
+// Sepetteki ürünleri ekrana yazdırma
+function displayCart() {
+
+    const cartItems = document.getElementById('cartItems');
+    const emptyCart = document.getElementById('emptyCart');
+    const cartSummary = document.getElementById('cartSummary');
+
+    if (!cartItems) {
+        return;
+    }
+
+    cartItems.innerHTML = '';
+
+    // Sepet boşsa
+    if (cart.length === 0) {
+
+        emptyCart.style.display = 'block';
+        cartSummary.style.display = 'none';
+
+        return;
+    }
+
+    emptyCart.style.display = 'none';
+    cartSummary.style.display = 'block';
+
+    // Sepetteki ürünleri tek tek oluşturma
+    cart.forEach(function(item) {
+
+        const article = document.createElement('article');
+
+        article.classList.add('cart-item');
+
+        article.innerHTML = `
+            <img src="${item.image}" alt="${item.name}">
+
+            <div class="item-info">
+                <h3>${item.name}</h3>
+
+                <p>${item.price.toLocaleString('tr-TR')} TL</p>
+
+                <div class="quantity-control">
+
+                    <button type="button" class="decrease-btn"
+                        data-id="${item.id}">-</button>
+
+                    <span>${item.quantity}</span>
+
+                    <button type="button" class="increase-btn"
+                        data-id="${item.id}">+</button>
+
+                </div>
+
+                <p class="item-total">
+                    Ürün Toplamı:
+                    ${(item.price * item.quantity).toLocaleString('tr-TR')} TL
+                </p>
+
+            </div>
+
+            <button type="button" class="remove-btn"
+                data-id="${item.id}">
+                Kaldır
+            </button>
+        `;
+
+        cartItems.appendChild(article);
+    });
+
+    // Sipariş özetini güncelleme
+    const total = calculateTotal();
+
+    document.getElementById('totalQuantity').textContent =
+        calculateQuantity();
+
+    document.getElementById('subtotal').textContent =
+        total.toLocaleString('tr-TR') + ' TL';
+
+    document.getElementById('cartTotal').textContent =
+        total.toLocaleString('tr-TR') + ' TL';
+}
+
+// Sepet butonlarının tıklanma olayları
+document.addEventListener('click', function(event) {
+
+    const target = event.target;
+
+    if (target.classList.contains('add-to-cart')) {
+
+        const productId = Number(target.dataset.id);
+
+        addToCart(productId);
+
+        target.textContent = 'Sepete Eklendi ✓';
+
+        setTimeout(function() {
+            target.textContent = 'Sepete Ekle';
+        }, 1200);
+    }
+
+    else if (target.classList.contains('increase-btn')) {
+
+        const productId = Number(target.dataset.id);
+
+        changeQuantity(productId, 1);
+    }
+
+    else if (target.classList.contains('decrease-btn')) {
+
+        const productId = Number(target.dataset.id);
+
+        changeQuantity(productId, -1);
+    }
+
+    else if (target.classList.contains('remove-btn')) {
+
+        const productId = Number(target.dataset.id);
+
+        removeFromCart(productId);
+    }
+});
+
+// Sepet sayfası açıldığında ürünleri göster
+displayCart();

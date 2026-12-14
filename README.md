@@ -60,3 +60,16 @@
 - Ana sayfadaki kategori bağlantıları aktif hale getirildi.
 - CSS Grid kullanılarak ürün sayfasının görsel tasarımı güncellendi.
 - Ürün sayfası için mobil ekran düzeni oluşturuldu.
+
+# 7. Hafta
+
+- JavaScript kullanılarak dinamik sepet yönetimi oluşturuldu.
+- Ürünler sayfasındaki Sepete Ekle butonları aktif hale getirildi.
+- Sepete ürün ekleme ve sepetten ürün silme işlemleri gerçekleştirildi.
+- Aynı ürün tekrar eklendiğinde ürün adedinin artırılması sağlandı.
+- Ürün adetlerini artırma ve azaltma özellikleri eklendi.
+- Sepetteki ürünlerin dinamik olarak listelenmesi sağlandı.
+- Toplam ürün adedi ve sepet tutarının otomatik hesaplanması gerçekleştirildi.
+- sessionStorage kullanılarak sepet verilerinin oturum boyunca korunması sağlandı.
+- Sepet boş olduğunda bilgilendirme mesajı gösterilmesi sağlandı.
+- Sepet sayfasının CSS tasarımı ve mobil ekran düzeni güncellendi.
