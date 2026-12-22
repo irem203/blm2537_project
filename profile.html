@@ -46,34 +46,57 @@
     </ul>
 </nav>
 
-    <main>
-        <h1>Profilim</h1>
-        <section class="acocunt-info"></section>
-        <section class="order-history">
-            <h2>Sipariş Geçmişi</h2>
-            <table>
-                <tr>
-                    <th>Sipariş No</th>
-                    <th>Tarih</th>
-                    <th>Durum</th>
-                    <th>Toplam</th>
-                </tr>
-                <tr>
-                    <td>#10024</td>
-                    <td>01 Nov 2026</td>
-                    <td>Hazırlanıyor</td>
-                    <td>$25.00</td>
-                </tr>
-                <tr>
-                    <td>#10025</td>
-                    <td>01 Oct 2026</td>
-                    <td>Teslim Edildi</td>
-                    <td>$25.00</td>
-                </tr>
+
+<main class="profile-page">
+
+    <h1>Hesabım</h1>
+
+    <section class="account-info">
+        <h2>Hesabınıza Hoş Geldiniz</h2>
+        <p>Sipariş geçmişinizi aşağıdan görüntüleyebilirsiniz.</p>
+
+        <a href="products.html" class="continue-shopping">
+            Alışverişe Devam Et
+        </a>
+    </section>
+
+    <section class="order-history">
+
+        <h2>Sipariş Geçmişim</h2>
+
+        <p id="orderCount"></p>
+
+        <p id="emptyOrders">
+            Henüz bir siparişiniz bulunmamaktadır.
+        </p>
+
+        <div class="order-table-wrapper">
+
+            <table id="orderTable">
+
+                <thead>
+                    <tr>
+                        <th>Sipariş No</th>
+                        <th>Tarih</th>
+                        <th>Ürünler</th>
+                        <th>Adet</th>
+                        <th>Durum</th>
+                        <th>Toplam</th>
+                    </tr>
+                </thead>
+
+                <tbody id="orderList">
+                </tbody>
+
             </table>
-        </section>
-        <section class="saved-adresses"></section>
-    </main>
+
+        </div>
+
+    </section>
+
+</main>
+
+    
   <script src="script.js"></script>
 
 </body>

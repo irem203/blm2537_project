@@ -73,3 +73,15 @@
 - sessionStorage kullanılarak sepet verilerinin oturum boyunca korunması sağlandı.
 - Sepet boş olduğunda bilgilendirme mesajı gösterilmesi sağlandı.
 - Sepet sayfasının CSS tasarımı ve mobil ekran düzeni güncellendi.
+
+# 8. Hafta
+
+- sessionStorage yerine localStorage kullanılarak sepet verilerinin kalıcı olarak saklanması sağlandı.
+- JSON metotları kullanılarak sepet ve sipariş verilerinin kaydedilmesi gerçekleştirildi.
+- Siparişi Tamamla butonu aktif hale getirildi.
+- Sipariş oluşturma işlemi geliştirildi.
+- Sipariş tamamlandığında sepetin otomatik olarak boşaltılması sağlandı.
+- Sipariş geçmişi verileri localStorage içerisinde saklandı.
+- Profil sayfasındaki sipariş geçmişi tablosu dinamik hale getirildi.
+- Sipariş numarası, tarih, ürün bilgileri, adet ve toplam tutar gösterildi.
+- Profil sayfasının görsel tasarımı ve mobil ekran düzeni güncellendi.

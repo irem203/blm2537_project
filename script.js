@@ -323,11 +323,11 @@ if (signupForm) {
 //  Sepet yönetimi
 
 // Sepet verilerini alma
-let cart = JSON.parse(sessionStorage.getItem('cart')) || [];
+let cart = JSON.parse(localStorage.getItem('cart')) || [];
 
 // Sepet verilerini geçici olarak saklama
 function saveCart() {
-    sessionStorage.setItem('cart', JSON.stringify(cart));
+    localStorage.setItem('cart', JSON.stringify(cart));
 }
 
 // Sepete ürün ekleme
@@ -544,3 +544,126 @@ document.addEventListener('click', function(event) {
 
 // Sepet sayfası açıldığında ürünleri göster
 displayCart();
+
+
+
+// 8. Hafta - Sipariş yönetimi
+
+// Önceden kaydedilmiş siparişleri alma
+let orders = JSON.parse(localStorage.getItem('orders')) || [];
+
+// Siparişleri kalıcı olarak saklama
+function saveOrders() {
+    localStorage.setItem('orders', JSON.stringify(orders));
+}
+
+// Sipariş tamamlama
+function completeOrder() {
+
+    if (cart.length === 0) {
+        return;
+    }
+
+    const newOrder = {
+        id: Date.now(),
+        date: new Date().toLocaleDateString('tr-TR'),
+        products: cart.map(function(item) {
+            return {
+                name: item.name,
+                quantity: item.quantity,
+                price: item.price
+            };
+        }),
+        quantity: calculateQuantity(),
+        total: calculateTotal(),
+        status: 'Sipariş Alındı'
+    };
+
+    // Yeni siparişi  ekleme
+    orders.unshift(newOrder);
+
+    // Siparişleri kaydetme
+    saveOrders();
+
+    // Sepeti boşaltma
+    cart = [];
+
+    saveCart();
+
+    displayCart();
+
+    alert('Siparişiniz başarıyla oluşturuldu!');
+
+    // Profil sayfasına yönlendirme
+    window.location.href = 'profile.html';
+}
+
+
+
+// Sipariş geçmişini dinamik listeleme
+function displayOrders() {
+
+    const orderList = document.getElementById('orderList');
+    const orderTable = document.getElementById('orderTable');
+    const emptyOrders = document.getElementById('emptyOrders');
+    const orderCount = document.getElementById('orderCount');
+
+    // Profil sayfasında değilsek fonksiyonu durdur
+    if (!orderList) {
+        return;
+    }
+
+    orderList.innerHTML = '';
+
+    orderCount.textContent = orders.length + ' sipariş bulundu.';
+
+    // Sipariş bulunmuyorsa
+    if (orders.length === 0) {
+
+        emptyOrders.style.display = 'block';
+        orderTable.style.display = 'none';
+
+        return;
+    }
+
+    emptyOrders.style.display = 'none';
+    orderTable.style.display = 'table';
+
+    // Siparişleri tek tek listeleme
+    orders.forEach(function(order) {
+
+        const row = document.createElement('tr');
+
+        const productNames = order.products.map(function(product) {
+            return product.name + ' (' + product.quantity + ' adet)';
+        }).join(', ');
+
+        row.innerHTML = `
+            <td>#${order.id}</td>
+            <td>${order.date}</td>
+            <td>${productNames}</td>
+            <td>${order.quantity}</td>
+            <td>
+                <span class="order-status">
+                    ${order.status}
+                </span>
+            </td>
+            <td>${order.total.toLocaleString('tr-TR')} TL</td>
+        `;
+
+        orderList.appendChild(row);
+    });
+}
+
+// Siparişi Tamamla butonunun kontrolü
+const checkoutBtn = document.getElementById('checkoutBtn');
+
+if (checkoutBtn) {
+
+    checkoutBtn.addEventListener('click', function() {
+        completeOrder();
+    });
+}
+
+// Profil sayfası açıldığında siparişleri göster
+displayOrders();

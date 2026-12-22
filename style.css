@@ -648,3 +648,119 @@ th{
         padding: 20px;
     }
 }
+
+
+
+/* 8. Hafta - Profil ve sipariş geçmişi */
+
+.profile-page {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 40px 25px;
+}
+
+.profile-page h1 {
+    text-align: center;
+    font-size: 30px;
+    font-weight: 500;
+    margin-bottom: 30px;
+}
+
+/* Hesap bilgileri */
+
+.account-info {
+    background-color: #ffffff;
+    padding: 30px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+}
+
+.account-info h2 {
+    font-size: 22px;
+    font-weight: 500;
+    margin-bottom: 10px;
+}
+
+.continue-shopping {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 12px 25px;
+    background-color: var(--primary-color);
+    color: var(--bg-color);
+    border-radius: 4px;
+}
+
+/* Sipariş geçmişi */
+
+#orderCount {
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+
+.order-table-wrapper {
+    overflow-x: auto;
+}
+
+#orderTable {
+    width: 100%;
+    min-width: 700px;
+    border-collapse: collapse;
+}
+
+#orderTable th {
+    background-color: var(--bg-color);
+    font-weight: 500;
+}
+
+#orderTable th,
+#orderTable td {
+    padding: 15px;
+    text-align: left;
+    font-size: 14px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+#orderTable tr:hover {
+    background-color: #f8f6f3;
+}
+
+/* Sipariş durumu */
+
+.order-status {
+    display: inline-block;
+    padding: 6px 12px;
+    background-color: var(--bg-color);
+    color: var(--primary-color);
+    border-radius: 15px;
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+/* Boş sipariş mesajı */
+
+#emptyOrders {
+    display: none;
+    text-align: center;
+    padding: 40px 15px;
+}
+
+/* Mobil ekran düzeni */
+
+@media (max-width: 600px) {
+
+    .profile-page {
+        padding: 20px 15px;
+    }
+
+    .account-info {
+        padding: 20px;
+    }
+
+    .profile-page .order-history {
+        padding: 15px;
+    }
+
+    .profile-page h1 {
+        font-size: 25px;
+    }
+}
